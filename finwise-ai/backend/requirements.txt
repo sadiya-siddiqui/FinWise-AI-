@@ -7,7 +7,7 @@ email-validator
 python-jose
 bcrypt
 python-multipart
-plaid-python
+plaid-python==26.0.0
 openai
 pandas
 apscheduler
