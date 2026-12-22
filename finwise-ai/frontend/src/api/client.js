@@ -8,7 +8,7 @@ async function req(path, opts = {}) {
     headers: { ...(opts.json ? { 'Content-Type': 'application/json' } : {}), ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}), ...opts.headers },
     body: opts.json ? JSON.stringify(opts.json) : opts.body,
   })
-  if (res.status === 401) { setToken(null); window.location.reload() }
+  if (res.status === 401 && !path.startsWith('/api/auth/')) { setToken(null); window.location.reload() }
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || 'Request failed')
   return res.json()
 }
